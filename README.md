@@ -7,7 +7,7 @@ What Punjab, Sindh, Khyber Pakhtunkhwa and Balochistan planned to spend, what th
 - **Revision archive:** 1,419 published figures from 82 publications
 - **Discrepancy log:** 115 cases where official documents disagree
 - **Unit:** Rs million, nominal (no inflation adjustment)
-- **Version:** 1.0, released 30 December 2026
+- **Version:** 1.1, released 30 December 2026 (1.1 adds Stata and R files; no figures changed)
 - **Published by:** Sahih Data
 - **Compiled by:** Faizan Ali
 
@@ -25,6 +25,27 @@ All figures come from provincial Finance Departments, provincial Accountants Gen
 | `docs/codebook.md` | Definitions, the panel rule and notes on every province's sources |
 | `docs/sources.md` | Every publication used, how it was read and how many figures came from it |
 | `scripts/` | The Python scripts that read the PDFs and rebuild every file, and the download scripts |
+| `stata/*.dta` | Every table as a Stata file (Stata 14 or later), with variable labels, value labels for province and item, and a numeric fiscal year `fy` |
+| `stata/load_budget_vs_actual.do` | Do-file that builds the .dta files from the CSVs, with all labels, and runs a short example |
+| `r/load_budget_vs_actual.R` | R script that loads every CSV with labels and factors and runs the same example |
+
+## Using it in Stata or R
+
+**Stata:** open a ready-made file, for example `use stata/provincial_budget_vs_actual_fy2017_fy2026_panel.dta`, or run `do stata/load_budget_vs_actual.do` from the repository folder to rebuild every .dta from the CSVs and run the example. On Kaggle all files sit in one folder, and the do-file finds the CSVs there too; elsewhere set `global SAHIH_DATA "path"` first.
+
+**R:** `source("r/load_budget_vs_actual.R")` puts every table in the list `sahih` and runs the example. It needs the readr package; with haven installed it also reads the .dta file.
+
+The example shows how much of its budget each province spent and whether development spending falls short more than current spending.
+
+The Stata and R files hold the same values as the CSVs. They add only this coding:
+
+| Variable | Coding |
+|---|---|
+| `province` | 1 Punjab; 2 Sindh; 3 Khyber Pakhtunkhwa; 4 Balochistan (same codes in every table; the archive and discrepancy CSVs write the names in lower case) |
+| `item` | Main table only: 1 Current (non-development) = `current_total`; 2 Development = `development`; 3 Total = `total` |
+| `fy` | Fiscal year as a number, the year it ends: 2017 = FY2017 = July 2016 to June 2017 |
+
+In R the coded columns are factors with these labels, in this order. The panel unit is province and item: in Stata, `egen panel_id = group(province item)` then `xtset panel_id fy`. The discrepancy log is saved as `budget_vs_actual_discrepancies.dta` and `budget_vs_actual_coverage.dta`, so the file names do not clash with the other Sahih Data dataset.
 
 ## Main table columns
 
@@ -128,7 +149,7 @@ If you are a publisher of one of the sources and want a figure changed or remove
 
 ## How to cite
 
-> Faizan Ali (2026). *Pakistan Provincial Budget vs Actual Spending, FY2017-FY2026: budget, revised and actual figures with a revision archive* (Version 1.0) [Data set]. Sahih Data. https://github.com/SahihData/pakistan-provincial-budget-vs-actual. Compiled from provincial Finance Department, Accountant General and Finance Division publications.
+> Faizan Ali (2026). *Pakistan Provincial Budget vs Actual Spending, FY2017-FY2026: budget, revised and actual figures with a revision archive* (Version 1.1) [Data set]. Sahih Data. https://github.com/SahihData/pakistan-provincial-budget-vs-actual. Compiled from provincial Finance Department, Accountant General and Finance Division publications.
 
 A machine-readable citation is in `CITATION.cff`. Also from Sahih Data: *Pakistan Fiscal Panel, FY2002-FY2026* (https://github.com/SahihData/pakistan-fiscal-panel).
 

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below, and cite the source publications (provincial Finance Departments, Accountants General, Finance Division, Government of Pakistan)."
 type: dataset
 title: "Pakistan Provincial Budget vs Actual Spending, FY2017-FY2026: budget, revised and actual figures with a revision archive"
-version: "1.0"
+version: "1.1"
 date-released: "2026-12-30"
 authors:
   - given-names: "Faizan"
