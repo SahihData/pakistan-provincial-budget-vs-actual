@@ -29,6 +29,7 @@ table = table.rename(columns={
 prompt = f"""Use only these numbers. Do not calculate anything new.
 Write a 5-line summary of which provinces spent the least of their development budget.
 Say that figures for {", ".join(flagged)} come partly from the Finance Division.
+These are totals for FY2017 to FY2025 combined, not yearly figures.
 {table.to_string()}"""
 
 client = genai.Client()
