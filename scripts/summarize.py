@@ -17,11 +17,19 @@ summary["spent_pct"] = (summary["actual"] / summary["budget_estimate"] * 100).ro
 summary = summary.sort_values("spent_pct")
 flagged = dev[dev["flag"]]["province"].unique().tolist()
 
+table = summary.copy()
+table["budget_estimate"] = (table["budget_estimate"] / 1000).round(1)
+table["actual"] = (table["actual"] / 1000).round(1)
+table = table.rename(columns={
+    "budget_estimate": "Budget (Rs billion)",
+    "actual": "Spent (Rs billion)",
+    "spent_pct": "Share spent (%)",
+})
+
 prompt = f"""Use only these numbers. Do not calculate anything new.
-All amounts are in millions of rupees.
 Write a 5-line summary of which provinces spent the least of their development budget.
 Say that figures for {", ".join(flagged)} come partly from the Finance Division.
-{summary.to_string()}"""
+{table.to_string()}"""
 
 client = genai.Client()
 reply = client.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
