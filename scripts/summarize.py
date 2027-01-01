@@ -28,12 +28,17 @@ reply = client.models.generate_content(model="gemini-3.5-flash-lite", contents=p
 with open("SUMMARY.md", "w") as f:
     f.write(reply.text)
 
+user = os.environ["GMAIL_USER"].strip()
+password = os.environ["GMAIL_APP_PASSWORD"].replace(" ", "").strip()
+print("user length:", len(user), "password length:", len(password))
+
 msg = EmailMessage()
 msg["Subject"] = "Provincial development spending summary"
-msg["From"] = os.environ["GMAIL_USER"]
-msg["To"] = os.environ["GMAIL_USER"]
+msg["From"] = user
+msg["To"] = user
 msg.set_content(reply.text)
 
-with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
-    server.login(os.environ["GMAIL_USER"], os.environ["GMAIL_APP_PASSWORD"])
+with smtplib.SMTP("smtp.gmail.com", 587) as server:
+    server.starttls()
+    server.login(user, password)
     server.send_message(msg)
