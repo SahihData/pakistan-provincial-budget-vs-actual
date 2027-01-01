@@ -23,7 +23,7 @@ Say that figures for {flagged} come partly from the Finance Division.
 {summary.to_string()}"""
 
 client = genai.Client()
-reply = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+reply = client.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
 
 with open("SUMMARY.md", "w") as f:
     f.write(reply.text)
