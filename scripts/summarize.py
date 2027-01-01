@@ -18,8 +18,9 @@ summary = summary.sort_values("spent_pct")
 flagged = dev[dev["flag"]]["province"].unique().tolist()
 
 prompt = f"""Use only these numbers. Do not calculate anything new.
+All amounts are in millions of rupees.
 Write a 5-line summary of which provinces spent the least of their development budget.
-Say that figures for {flagged} come partly from the Finance Division.
+Say that figures for {", ".join(flagged)} come partly from the Finance Division.
 {summary.to_string()}"""
 
 client = genai.Client()
