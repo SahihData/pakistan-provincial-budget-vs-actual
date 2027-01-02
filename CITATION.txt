@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below, and cite the source publications (Planning Commission, Government of Pakistan; Finance Department and P&D Board, Government of Punjab; Auditor-General of Pakistan)."
+type: dataset
+title: "Punjab Education Funding, 2025-26: federal and provincial schemes, overlaps and school running money"
+version: "1.0"
+date-released: "2027-01-02"
+authors:
+  - given-names: "Faizan"
+    family-names: "Ali"
+    affiliation: "Sahih Data"
+license: CC-BY-4.0
+repository-code: "https://github.com/SahihData/punjab-education-funding-2025-26"
+url: "https://www.kaggle.com/datasets/faizan313354/punjab-education-funding-2025-26"
+keywords:
+  - Pakistan
+  - Punjab
+  - education finance
+  - public finance
+  - development budget
+  - PSDP
+  - ADP
+  - fiscal federalism
+abstract: >-
+  Federal PSDP 2025-26 higher education projects in Punjab (28 rows), all 76
+  schemes of Punjab's Higher Education Department ADP 2025-26, 7 scheme rows
+  funded by both governments (laptops, Ghazi University, Emerson University),
+  15 lines on Punjab's 2025-26 education current spending and school running
+  money, and the audited 2023-24 salary, non-salary and development split of
+  district education authorities. Rs million, each figure with its document and
+  page. Not an official statistic.
